@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🪙</text></svg>" />
+    <title>coinkeep — live economy console</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>🪙 coinkeep <span class="muted">live economy console</span></h1>
+      <span class="api-badge" id="apiBadge">API: …</span>
+    </header>
+
+    <main>
+      <!-- Player + refresh controls -->
+      <section class="card player-bar">
+        <label>Player ID
+          <input id="playerId" placeholder="e.g. player-1" autocomplete="off" />
+        </label>
+        <button id="loadBtn" class="primary">Load</button>
+        <label class="inline">
+          <input type="checkbox" id="autoRefresh" checked /> auto-refresh
+        </label>
+        <span class="muted" id="lastUpdated"></span>
+      </section>
+
+      <div class="grid">
+        <!-- Live wallet -->
+        <section class="card wallet">
+          <h2>Wallet</h2>
+          <div class="balance" id="balance">—</div>
+          <div class="sub">
+            <h3>Inventory</h3>
+            <div class="chips" id="inventory"><span class="muted">no player loaded</span></div>
+          </div>
+          <div class="sub">
+            <h3>Claimed rewards</h3>
+            <div class="chips" id="claimedRewards"><span class="muted">—</span></div>
+          </div>
+        </section>
+
+        <!-- Actions -->
+        <section class="card actions">
+          <h2>Actions</h2>
+
+          <form class="action" id="creditForm">
+            <h3>Credit <span class="muted">earn currency</span></h3>
+            <div class="row">
+              <input name="amount" type="number" min="1" placeholder="amount" required />
+              <input name="reason" placeholder="reason (e.g. battle)" required />
+            </div>
+            <div class="key-row">
+              <input name="key" class="key" />
+              <button type="button" class="regen" data-form="creditForm" title="new key">🔄</button>
+              <label class="inline"><input type="checkbox" class="reuse" /> reuse key</label>
+              <button type="submit" class="primary">Credit</button>
+            </div>
+          </form>
+
+          <form class="action" id="purchaseForm">
+            <h3>Purchase <span class="muted">spend currency</span></h3>
+            <div class="row">
+              <input name="itemId" placeholder="itemId (e.g. sword)" required />
+              <input name="price" type="number" min="1" placeholder="price" required />
+            </div>
+            <div class="key-row">
+              <input name="key" class="key" />
+              <button type="button" class="regen" data-form="purchaseForm" title="new key">🔄</button>
+              <label class="inline"><input type="checkbox" class="reuse" /> reuse key</label>
+              <button type="submit" class="primary">Purchase</button>
+            </div>
+          </form>
+
+          <form class="action" id="claimForm">
+            <h3>Claim reward <span class="muted">once per player</span></h3>
+            <div class="row">
+              <input name="rewardId" placeholder="rewardId (e.g. welcome)" required />
+              <button type="submit" class="primary">Claim</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- Activity log -->
+      <section class="card">
+        <h2>Activity <button id="clearLog" class="ghost">clear</button></h2>
+        <div id="log" class="log"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
